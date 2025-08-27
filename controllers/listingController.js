@@ -13,6 +13,8 @@ exports.createListing=async(req,res)=>{
         })
         //listing will contain the mongodb generated fields too
         const listing=await newListing.save();
+        // EMIT NOTIFICATION
+    req.io.emit('newListing', listing); // This sends the new listing data to all connected clients
         res.status(201).json(listing);
     }catch (err) {
     console.error(err.message);
